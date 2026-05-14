@@ -1,0 +1,177 @@
+/* ... existing styles ... */
+
+/* CALCULATOR STYLES */
+.calculator-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(45, 90, 76, 0.1);
+    margin: 2rem 0;
+    border: 1px solid var(--accent-sage-light);
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-coffee);
+    font-weight: 500;
+}
+
+.input-group input[type="range"] {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    accent-color: var(--primary-green);
+}
+
+.input-group input[type="number"],
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.calc-result {
+    background: var(--bg-cream);
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.calc-result h3 {
+    color: var(--primary-green);
+    font-size: 2rem;
+    margin: 0.5rem 0;
+}
+
+.calc-chart-bar {
+    height: 20px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 1rem;
+    display: flex;
+}
+
+.calc-bar-fill {
+    height: 100%;
+    background: var(--primary-green);
+    width: 0%;
+    transition: width 1s ease;
+}
+
+.calc-bar-invested {
+    height: 100%;
+    background: var(--accent-sage);
+    width: 0%;
+    transition: width 1s ease;
+}
+
+/* SERVICE DETAIL PAGE LAYOUT */
+.service-header {
+    background: var(--primary-green);
+    color: white;
+    padding: 3rem 1rem;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+    margin-bottom: 2rem;
+}
+
+.plan-comparison {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.plan-card {
+    background: white;
+    border: 2px solid #eee;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-card.recommended {
+    border-color: var(--primary-green);
+    box-shadow: 0 10px 20px rgba(45, 90, 76, 0.1);
+    transform: scale(1.02);
+}
+
+.plan-card.recommended::before {
+    content: 'Best Value';
+    position: absolute;
+    top: 15px;
+    right: -30px;
+    background: var(--accent-gold);
+    color: var(--text-coffee);
+    padding: 5px 30px;
+    transform: rotate(45deg);
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.plan-price {
+    font-size: 2rem;
+    color: var(--primary-green);
+    font-weight: bold;
+    margin: 1rem 0;
+}
+
+.plan-features {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin: 1.5rem 0;
+}
+
+.plan-features li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9rem;
+}
+
+.plan-features li i {
+    color: var(--primary-green);
+    margin-right: 8px;
+}
+
+.back-nav {
+    padding: 1rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.back-btn {
+    color: white;
+    /* Default header text color */
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Responsive updates for detail pages */
+@media (max-width: 768px) {
+    .service-header {
+        padding: 2rem 1rem;
+    }
+
+    .plan-card.recommended {
+        transform: none;
+        /* remove scale on mobile to avoid overflow */
+    }
+}

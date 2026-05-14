@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Plan Finder | WealthWise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { background: #fdfbf7; height: 100vh; display: flex; flex-direction: column; }
+        .guide-wrapper {
+            flex: 1; display: flex; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .progress-bar {
+            height: 4px; background: #eee; width: 100%; position: fixed; top: 0; left: 0;
+        }
+        .progress-fill {
+            height: 100%; background: var(--primary-matte); width: 0%; transition: width 0.3s;
+        }
+        .guide-card-lg {
+            background: white; width: 100%; max-width: 500px;
+            padding: 3rem 2rem; border-radius: 24px; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            animation: fadeInUp 0.5s ease-out;
+        }
+        .q-text { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 2.5rem; color: #1a1a1a; }
+        .opt-grid { display: grid; gap: 1rem; }
+        .opt-btn {
+            background: #fff; border: 2px solid #eee; padding: 1rem; border-radius: 12px;
+            font-size: 1rem; text-align: left; cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; gap: 10px; color: #444; font-weight: 500;
+        }
+        .opt-btn:hover, .opt-btn:active {
+            border-color: var(--primary-matte); background: #f4f8f6; transform: translateY(-2px);
+        }
+        .opt-icon { font-size: 1.5rem; }
+        
+        .result-box { text-align: center; }
+        .rec-tag { background: #e8f5e9; color: #2e7d32; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem; font-weight: bold; }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    
+    <div class="service-header" style="background:none; box-shadow:none; padding: 1rem;">
+        <a href="index.html" style="text-decoration:none; color: #666; font-size: 0.9rem; display: flex; align-items: center; gap: 5px;">
+            <i data-lucide="arrow-left" style="width:16px;"></i> Exit
+        </a>
+    </div>
+
+    <div class="guide-wrapper">
+        <div id="quizContainer" class="guide-card-lg">
+            <!-- Content Injected via JS -->
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        const questions = [
+            {
+                id: 'q1',
+                text: "What is your #1 priority right now?",
+                options: [
+                    { text: "Protecting Family", icon: "🛡️", next: 'q_protect' },
+                    { text: "Growing Wealth", icon: "💰", next: 'q_wealth' },
+                    { text: "Saving Tax", icon: "🧾", next: 'res_tax' }
+                ]
+            },
+            // PATH: PROTECTION
+            {
+                id: 'q_protect',
+                text: "Who are you worried about?",
+                options: [
+                    { text: "My Children / Spouse", icon: "👨‍👩‍👧", next: 'q_fear_fam' },
+                    { text: "Myself / Parents", icon: "🧘", next: 'q_fear_self' }
+                ]
+            },
+            {
+                id: 'q_fear_fam',
+                text: "What's the biggest risk?",
+                options: [
+                    { text: "My Untimely Death", icon: "⚰️", next: 'res_term' },
+                    { text: "Huge Hospital Bills", icon: "🏥", next: 'res_health_fam' }
+                ]
+            },
+            {
+                id: 'q_fear_self',
+                text: "What concerns you most?",
+                options: [
+                    { text: "Critical Illness / Cancer", icon: "🦠", next: 'res_crit' },
+                    { text: "Regular Hospital Costs", icon: "🏥", next: 'res_health' }
+                ]
+            },
+            // PATH: WEALTH
+            {
+                id: 'q_wealth',
+                text: "When do you need the money?",
+                options: [
+                    { text: "For Retirement (60+)", icon: "👴", next: 'res_pension' },
+                    { text: "For Child's Education", icon: "🎓", next: 'res_child' },
+                    { text: "Available anytime (5-10 yrs)", icon: "📈", next: 'res_wealth' }
+                ]
+            }
+        ];
+
+        const results = {
+            'res_term': { title: "Term Life Insurance", desc: "The absolute must-have. Secure 1Cr cover for your family if you aren't around.", link: "Term%20Insurance" },
+            'res_health_fam': { title: "Family Floater Health", desc: "Covers your entire family (Wife+Kids) under one affordable premium.", link: "Family%20Health%20Plan" },
+            'res_health': { title: "Comprehensive Health", desc: "Cashless coverage for 8000+ hospitals. Protect your savings.", link: "Health%20Insurance" },
+            'res_crit': { title: "Critical Illness Cover", desc: "Lump sum payout for Cancer, Heart Attack etc. to cover income loss.", link: "Critical%20Illness" },
+            'res_pension': { title: "Pension Plan", desc: "Guaranteed income for life after 60. Retire worry-free.", link: "Pension%20Plan" },
+            'res_child': { title: "Child Education Plan", desc: "Secure your child's college fees even if you are not there.", link: "Child%20Plan" },
+            'res_wealth': { title: "Wealth Builder (ULIP)", desc: "Market-linked returns + Tax Saving. Beat inflation.", link: "Wealth%20Plan" },
+            'res_tax': { title: "Tax Saver Combo", desc: "Save up to ₹46k tax with a mix of Term + Health + ELSS.", link: "Tax%20Saving" }
+        };
+
+        let currentQ = 'q1';
+        let history = [];
+
+        function renderQ(id) {
+            const container = document.getElementById('quizContainer');
+            
+            // Is it a result?
+            if(results[id]) {
+                renderResult(results[id]);
+                updateProgress(100);
+                return;
+            }
+
+            const data = questions.find(q => q.id === id);
+            if(!data) return;
+
+            // Fade Out
+            container.style.opacity = 0;
+            container.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                let html = `<div class="q-text">${data.text}</div><div class="opt-grid">`;
+                data.options.forEach(opt => {
+                    html += `<div class="opt-btn" onclick="nextStep('${opt.next}')">
+                                <span class="opt-icon">${opt.icon}</span> ${opt.text}
+                             </div>`;
+                });
+                html += `</div>`;
+                container.innerHTML = html;
+                
+                // Fade In
+                container.style.opacity = 1;
+                container.style.transform = 'translateY(0)';
+            }, 300);
+            
+            updateProgress(30 + (history.length * 20));
+        }
+
+        function nextStep(id) {
+            history.push(currentQ);
+            currentQ = id;
+            renderQ(id);
+        }
+        
+        function renderResult(res) {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = `
+                <div class="result-box">
+                    <div class="rec-tag">RECOMMENDED</div>
+                    <h1 style="color:var(--primary-matte); margin-bottom:1rem;">${res.title}</h1>
+                    <p style="color:#666; margin-bottom:2rem; line-height:1.6;">${res.desc}</p>
+                    
+                    <a href="https://wa.me/919876543210?text=I%20completed%20the%20quiz%20and%20need%20${res.link}" class="primary-btn" style="text-decoration:none; display:inline-flex; width:100%; justify-content:center; padding:1rem; border-radius:12px;">
+                       Get Free Quote <i data-lucide="arrow-right" style="margin-left:8px;"></i>
+                    </a>
+                    
+                    <button onclick="location.reload()" style="background:none; border:none; color:#999; margin-top:1.5rem; cursor:pointer; text-decoration:underline;">Start Over</button>
+                </div>
+            `;
+            setTimeout(() => lucide.createIcons(), 100);
+        }
+
+        function updateProgress(pct) {
+            document.getElementById('progress').style.width = pct + '%';
+        }
+
+        // Init
+        renderQ('q1');
+    </script>
+</body>
+</html>

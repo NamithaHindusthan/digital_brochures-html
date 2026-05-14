@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Plan | Gagan Shah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .input-group { margin-bottom: 1.5rem; text-align: left; }
+        .input-group label { display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: #666; font-weight: 500; }
+        .input-group input[type="range"] { width: 100%; }
+        .input-group select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="app-container" style="--page-theme: var(--color-child);">
+        
+        <div class="service-header bg-matte-child">
+            <div class="back-nav"><a href="../index.html" class="back-btn"><i data-lucide="arrow-left" style="width:16px;"></i> Home</a></div>
+            <h1>Secure Future 🎓</h1>
+            <p>Education inflation is 10%. Are you ready?</p>
+        </div>
+
+        <main>
+             <div class="service-start-card">
+                <h3 style="color: var(--page-theme); margin-bottom: 1.5rem;">Education Cost Calculator</h3>
+                
+                <div class="input-group">
+                    <label>Current MBBS/MBA Cost (₹)</label>
+                    <input type="range" id="currCost" min="1000000" max="10000000" step="500000" value="2500000" oninput="calculateEdu()">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--page-theme); font-size: 0.9rem;">
+                        <span>10 L</span>
+                        <span id="costDisplay">25 L</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Years until College</label>
+                    <input type="range" id="years" min="5" max="25" step="1" value="15" oninput="calculateEdu()">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--page-theme); font-size: 0.9rem;">
+                        <span>5 Yrs</span>
+                        <span id="yearsDisplay">15 Yrs</span>
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-cream); padding: 1.5rem; border-radius: 12px; margin-top: 1rem; text-align: center;">
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Cost After <span id="resYears">15</span> Years</p>
+                    <h3 id="futureCost" style="color: var(--page-theme); font-size: 2rem;">₹ 1.04 Cr</h3>
+                    <p style="font-size: 0.8rem; color: #999;">@ 10% Inflation</p>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3 style="text-align: center; margin-bottom: 1rem;">Why Plan Now?</h3>
+                 <div class="service-start-card" style="padding: 1rem; text-align: left;">
+                    <ul style="list-style: none; padding: 0; line-height: 2;">
+                        <li><i data-lucide="check-circle" style="color: var(--page-theme); width: 16px;"></i> <strong>Premium Waiver</strong> on parent's demise</li>
+                        <li><i data-lucide="check-circle" style="color: var(--page-theme); width: 16px;"></i> <strong>Guaranteed Payouts</strong> for fees</li>
+                        <li><i data-lucide="check-circle" style="color: var(--page-theme); width: 16px;"></i> <strong>Partial Withdrawals</strong> allowed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <a href="https://wa.me/919876543210?text=I%20need%20a%20Child%20Plan%20quote" class="theme-btn">
+                   Plan For Child <i data-lucide="message-circle" style="margin-left: 8px;"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function calculateEdu() {
+            const P = parseInt(document.getElementById('currCost').value);
+            const n = parseInt(document.getElementById('years').value);
+            const r = 0.10; // 10% inflation
+
+            document.getElementById('costDisplay').innerText = (P/100000).toFixed(1) + ' L';
+            document.getElementById('yearsDisplay').innerText = n + ' Yrs';
+            document.getElementById('resYears').innerText = n;
+
+            const futureVal = P * Math.pow(1+r, n);
+            document.getElementById('futureCost').innerText = formatMoney(futureVal);
+        }
+        function formatMoney(amount) {
+            if (amount >= 10000000) return (amount / 10000000).toFixed(2) + ' Cr';
+            else if (amount >= 100000) return (amount / 100000).toFixed(2) + ' L';
+            else return amount.toLocaleString('en-IN');
+        }
+        calculateEdu();
+    </script>
+</body>
+</html>

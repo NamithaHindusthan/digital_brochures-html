@@ -1,0 +1,29 @@
+DEPLOYMENT INSTRUCTIONS (GET YOUR APP ONLINE FOREVER)
+
+The best way to host this app for FREE forever is using **Netlify**.
+
+IMPORTANT: Netlify Drop is temporary (1 hour) UNLESS you sign up.
+To keep it FOREVER, you must click "Sign Up to Claim Site" after dragging. It is free.
+
+STEPS:
+1. Go to this URL: https://app.netlify.com/drop
+2. You will see a box that says "Drag and drop your site folder here".
+3. Open your file explorer, find the folder "digital_brochure".
+4. Drag the entire "digital_brochure" folder into the box on the website.
+5. Wait a few seconds. Netlify will publish it.
+6. CRITICAL STEP: Click "Sign up for free" or "Claim this site" on the confirmation screen.
+   - If you don't do this, the link dies in 24 hours.
+   - If you do this, the link is YOURS FOREVER.
+7. You will get a link like "https://wealthwise-gagan.netlify.app".
+
+ALTERNATIVES:
+- **Vercel**: Similar process, requires downloading the Vercel CLI.
+- **GitHub Pages**: Requires pushing this code to a GitHub repository.
+
+FILES INCLUDED:
+- index.html (Homepage)
+- style.css (All designs)
+- script.js (Logic)
+- services/ (All 8 product pages)
+
+Your app is fully ready!
